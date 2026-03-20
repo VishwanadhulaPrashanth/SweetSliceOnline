@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+
+        <form id="registerForm">
+          <div class="input-box">
+            <span class="bi bi-person"></span>
+            <input type="text" placeholder="Full Name" required />
+          </div>
+
+          <div class="input-box">
+            <span class="bi bi-envelope"></span>
+            <input type="email" placeholder="Email" required />
+          </div>
+
+          <div class="input-box">
+            <span class="bi bi-lock"></span>
+            <input type="password" placeholder="Password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Register</button>
+
+          <p class="auth-link">
+            Already have account ?
+            <a href="signin.html">Sign In</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
+
+<!-- register.html -->

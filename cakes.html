@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>All Cakes</title>
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <img src="./assets/logo.png" />
+          <span class="comIcon">Sweet Slice</span>
+        </div>
+
+        <a href="index.html" class="btn btn-outline-primary"> ← Back </a>
+      </div>
+    </header>
+
+    <section class="cakes-section">
+      <img src="./assets/zigzag.svg" class="zigzag" />
+
+      <div class="container">
+        <h2 class="heading mb-4"><span>⭐</span> All Cakes</h2>
+
+        <div class="cakes-grid" id="cakesContainer"></div>
+      </div>
+    </section>
+
+    <script src="./products.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

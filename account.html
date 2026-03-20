@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Account</title>
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- back button to index.html -->
+
+        <div class="back-btn">
+          <a href="index.html">
+            <span class="bi bi-arrow-left"></span>
+          </a>
+        </div>
+
+        <!-- back button to index.html end-->
+
+        <h2>My Account</h2>
+
+        <div class="account-info">
+          <p><strong>Name :</strong> Prashanth</p>
+
+          <p><strong>Email :</strong> prashanth@gmail.com</p>
+
+          <p><strong>Orders :</strong> 12</p>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100" onclick="logout()">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
+
+<!-- account.html -->

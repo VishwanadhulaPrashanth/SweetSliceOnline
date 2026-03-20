@@ -1,0 +1,160 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+
+    <style>
+      body {
+        background: #f7f3f3;
+      }
+
+      .container {
+        max-width: 1000px;
+      }
+
+      .cake-card img {
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+
+  <body class="container mt-5">
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+      <h2>🎂 Admin Dashboard</h2>
+
+      <a href="index.html" class="btn btn-outline-danger"> ← Back to Home </a>
+    </div>
+
+    <!-- ADD CAKE -->
+
+    <div class="card p-4 mb-5">
+      <h4>Add New Cake</h4>
+
+      <input id="name" class="form-control mb-2" placeholder="Cake Name" />
+
+      <input id="price" class="form-control mb-2" placeholder="Price" />
+
+      <input id="image" class="form-control mb-3" placeholder="Image URL" />
+
+      <button onclick="addCake()" class="btn btn-primary">Add Cake</button>
+    </div>
+
+    <!-- AVAILABLE CAKES -->
+
+    <h4 class="mb-3">Available Cakes</h4>
+
+    <div class="row" id="cakeList"></div>
+
+    <script>
+      let cakes = JSON.parse(localStorage.getItem("cakes")) || [];
+
+      // ADD CAKE
+
+      function addCake() {
+        let name = document.getElementById("name").value;
+        let price = document.getElementById("price").value;
+        let image = document.getElementById("image").value;
+
+        cakes.push({
+          name: name,
+          price: price,
+          image: image,
+        });
+
+        localStorage.setItem("cakes", JSON.stringify(cakes));
+
+        alert("Cake Added");
+
+        location.reload();
+      }
+
+      // LOAD CAKES
+
+      function loadCakes() {
+        let container = document.getElementById("cakeList");
+
+        container.innerHTML = "";
+
+        cakes.forEach((c, i) => {
+          container.innerHTML += `
+
+<div class="col-md-4 mb-4">
+
+<div class="card cake-card">
+
+<img src="${c.image}" class="card-img-top">
+
+<div class="card-body">
+
+<h5>${c.name}</h5>
+
+<p class="text-danger">₹${c.price}</p>
+
+<button class="btn btn-warning btn-sm me-2" onclick="editCake(${i})">
+Edit
+</button>
+
+<button class="btn btn-danger btn-sm" onclick="deleteCake(${i})">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+        });
+      }
+
+      // DELETE CAKE
+
+      function deleteCake(i) {
+        cakes.splice(i, 1);
+
+        localStorage.setItem("cakes", JSON.stringify(cakes));
+
+        location.reload();
+      }
+
+      // EDIT CAKE
+
+      function editCake(i) {
+        let newName = prompt("Enter Cake Name", cakes[i].name);
+
+        let newPrice = prompt("Enter Price", cakes[i].price);
+
+        let newImage = prompt("Enter Image URL", cakes[i].image);
+
+        cakes[i].name = newName;
+
+        cakes[i].price = newPrice;
+
+        cakes[i].image = newImage;
+
+        localStorage.setItem("cakes", JSON.stringify(cakes));
+
+        location.reload();
+      }
+
+      loadCakes();
+    </script>
+  </body>
+</html>

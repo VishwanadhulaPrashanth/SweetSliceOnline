@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Track Orders</title>
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+  </head>
+
+  <body class="container mt-5">
+    <h2>Track Orders</h2>
+
+    <div id="ordersList" class="mt-4"></div>
+
+    <script>
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+      let container = document.getElementById("ordersList");
+
+      if (orders.length === 0) {
+        container.innerHTML = "<p>No Orders Found</p>";
+      }
+
+      orders.forEach((order, index) => {
+        let items = order.items.map((i) => i.name).join(", ");
+
+        container.innerHTML += `
+<div class="card mb-3 p-3">
+
+<h5>Order #${index + 1}</h5>
+
+<p><strong>Items:</strong> ${items}</p>
+
+<p><strong>Status:</strong> ${order.status}</p>
+
+</div>
+`;
+      });
+    </script>
+  </body>
+</html>
+
+<!-- track-orders.html -->

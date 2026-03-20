@@ -1,0 +1,101 @@
+:root{
+--pink:#e82f7a;
+--dark:#2c1453;
+--white:#fff;
+--shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+body{
+background:linear-gradient(90deg,#fde6ef,#fff);
+font-family:"Segoe UI",sans-serif;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.auth-container{
+width:100%;
+max-width:400px;
+}
+
+.auth-card{
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:var(--shadow);
+position:relative;
+
+}
+
+.auth-card h2{
+text-align:center;
+margin-bottom:30px;
+color:var(--dark);
+}
+
+.input-box{
+display:flex;
+align-items:center;
+border:1px solid #ddd;
+border-radius:10px;
+padding:10px;
+margin-bottom:15px;
+}
+
+.input-box span{
+margin-right:10px;
+color:var(--pink);
+}
+
+.input-box input{
+border:none;
+outline:none;
+width:100%;
+}
+
+.btn-primary{
+background:var(--pink);
+border:none;
+}
+
+.btn-primary:hover{
+background:#c81c65;
+}
+
+.bHome:hover {
+background: #c81c65;
+}
+
+.auth-link{
+margin-top:15px;
+text-align:center;
+}
+
+.auth-link a{
+color:var(--pink);
+text-decoration:none;
+font-weight:600;
+}
+
+.account-info p{
+margin:10px 0;
+}
+
+.back-btn{
+position:absolute;
+top:15px;
+left:15px;
+font-size:22px;
+}
+
+.back-btn a{
+color:var(--dark);
+text-decoration:none;
+}
+
+.back-btn a:hover{
+color:var(--pink);
+}
+
+/* auth.css */

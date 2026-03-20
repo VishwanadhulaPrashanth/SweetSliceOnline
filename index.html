@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap-icons/font/bootstrap-icons.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <!-- Navbar -->
+      <div class="navbar">
+        <div class="logo">
+          <img src="./assets/logo.png" alt="" />
+          <span class="comIcon">Sweet Slice</span>
+        </div>
+
+        <!-- Search Bar  -->
+        <div class="input-group search" id="searchBarInput">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search for Cakes, Pastries"
+          />
+          <button id="buttonOutline" class="btn btn-primary input-group-text">
+            <span class="bi bi-search"></span>
+          </button>
+        </div>
+        <!-- Search Bar End -->
+
+        <!-- Drop Down -->
+
+        <div class="nav-links" id="menu">
+          <!-- Location DropDown -->
+          <div class="dropdown" onclick="return checkLogin();">
+            <div class="dropdown-btn">
+              <span class="bi bi-geo-alt"></span>
+              Deliver to Hyderabad, India
+
+              <span class="bi bi-chevron-down"></span>
+            </div>
+            <div class="dropdown-menu">
+              <a href="#"> Hyderabad </a>
+              <a href="#"> Delhi </a>
+              <a href="#"> Mumbai </a>
+              <a href="#"> Karnataka </a>
+            </div>
+          </div>
+
+          <!-- Location DropDown End-->
+
+          <!-- Login DropDown -->
+
+          <div class="dropdown">
+            <div class="dropdown-btn">
+              <span class="bi bi-box-arrow-right"></span>
+              Login
+
+              <span class="bi bi-chevron-down"></span>
+            </div>
+            <div class="dropdown-menu">
+              <a href="signin.html"> Sign In </a>
+              <a href="register.html"> Register </a>
+              <a href="account.html" onclick="return checkLogin();">
+                My Account
+              </a>
+            </div>
+          </div>
+
+          <!-- Login DropDown End-->
+
+          <!-- Cart DropDown -->
+
+          <div class="dropdown">
+            <div class="dropdown-btn">
+              <span class="bi bi-cart4"></span>
+              <a
+                style="text-decoration: none; color: black"
+                href="#"
+                onclick="return checkLogin();"
+                >Cart</a
+              >
+              <span class="bi bi-chevron-down"></span>
+            </div>
+            <div class="dropdown-menu">
+              <a href="view-cart.html" onclick="return checkLogin();">
+                View Cart
+              </a>
+              <a href="checkout.html" onclick="return checkLogin();">
+                Check Out
+              </a>
+              <a href="track-orders.html" onclick="return checkLogin();">
+                Track Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Cart DropDown End-->
+        </div>
+
+        <!-- Hamburger Start -->
+
+        <button class="hamburger navbar-toggler">
+          <span class="bi bi-list"></span>
+        </button>
+
+        <!-- Hamburger end -->
+      </div>
+      <!-- Navbar End -->
+
+      <!-- Drop Down End-->
+    </header>
+    <!-- Header End  -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <!-- hero container -->
+      <div class="hero-container">
+        <!-- hero-left start -->
+        <div class="hero-left" data-aos="fade-left">
+          <!-- heroBadge start -->
+          <div class="heroBadge">🎉 Free Delivery on Orders Above $87</div>
+          <h1>
+            Freshly baked
+            <span id="happiness">Happines</span>
+          </h1>
+
+          <p>
+            Delicious cakes, pastries & Treats made with love. Delivered fresh
+            to your door step
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-outline-primary">Order Online</button>
+            <button class="btn btn-outline-warning">View Menu</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h3>10M</h3>
+              <span> Customers </span>
+            </div>
+            <div class="hero-stat">
+              <h3>300+</h3>
+              <span> Varities </span>
+            </div>
+            <div class="hero-stat">
+              <h3>5+</h3>
+              <span> Years </span>
+            </div>
+          </div>
+          <!-- heroBadge end -->
+        </div>
+        <!-- hero-left end -->
+        <!-- hero right start -->
+        <div class="hero-right">
+          <!-- confetti start -->
+          <div class="confetti">
+            <span></span><span></span><span></span><span></span><span></span>
+
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- confetti end -->
+          <!-- Hero cake image-->
+          <img class="imgCakeDown" src="./assets/heroCake.png" alt="" />
+          <!-- Hero cake image end-->
+          <!-- fresh Tag Start -->
+          <div class="freshTag">
+            <span class="bi bi-check-square"></span>
+            100% Fresh
+          </div>
+          <!-- fresh Tag End -->
+          <!-- rating Start -->
+          <div class="rating">
+            <span class="bi bi-star-fill" id="star"></span>
+
+            <!-- reviews start -->
+            <div class="reviews">
+              <strong> 4.9 Rating </strong>
+              <br />
+              200+ Reviews
+            </div>
+            <!-- reviews end -->
+          </div>
+          <!-- rating End -->
+        </div>
+        <!-- hero right end -->
+      </div>
+
+      <!-- hero container end-->
+    </section>
+    <!-- Hero Section End -->
+
+    <!-- Hero Section Features -->
+    <section class="heroFeatures">
+      <!-- heroFeature Free Delivery Truck -->
+      <div class="heroFeature" data-aos="fade-left">
+        <div class="icon">
+          <span class="bi bi-truck"></span>
+        </div>
+        <div>
+          <strong>Free Delivery</strong>
+          <span>On Orders over $59</span>
+        </div>
+      </div>
+      <!-- heroFeature Free Delivery Truck end-->
+
+      <!-- heroFeature Alaram start-->
+
+      <div class="heroFeature" data-aos="fade-up">
+        <div class="icon">
+          <span class="bi bi-alarm-fill"></span>
+        </div>
+        <div>
+          <strong>Same Day Delivery</strong>
+          <span>Order Today, Get Today</span>
+        </div>
+      </div>
+
+      <!-- heroFeature Alaram end-->
+
+      <!-- heroFeature Badge start-->
+
+      <div class="heroFeature" data-aos="fade-down">
+        <div class="icon">
+          <span class="bi bi-check-circle-fill"></span>
+        </div>
+        <div>
+          <strong>100% Quality</strong>
+          <span>Premium Ingredients</span>
+        </div>
+      </div>
+
+      <!-- heroFeature Badge end-->
+
+      <!-- heroFeature Heart start-->
+
+      <div class="heroFeature" data-aos="fade-down">
+        <div class="icon">
+          <span class="bi bi-heart"></span>
+        </div>
+        <div>
+          <strong>Made With Love</strong>
+          <span>Since 1900</span>
+        </div>
+      </div>
+
+      <!-- heroFeature Heart end-->
+    </section>
+    <!-- Hero Section Features ended-->
+
+    <!-- cakes Section start-->
+    <section class="cakes-section">
+      <!-- image zigzag -->
+      <img src="./assets/zigzag.svg" class="zigzag" alt="" />
+      <!-- image zigzag ended-->
+
+      <!-- container -->
+      <div class="container">
+        <!-- section header start -->
+        <div class="section-header" data-aos="zoom-in">
+          <!-- section title start -->
+          <div class="section-title">
+            <h2 class="heading"><span>⭐</span> Cakes</h2>
+            <p class="subtitle">Explore our finest collection</p>
+          </div>
+
+          <!-- button -->
+
+          <a href="cakes.html" class="btn btn-outline-primary"> View All </a>
+
+          <!-- button end -->
+
+          <!-- section title end -->
+        </div>
+
+        <!-- Card Grid -->
+
+        <div class="cakes-grid" id="cakesContainer" data-aos="fade-left"></div>
+
+        <!-- Card Grid end -->
+
+        <!-- section header end -->
+      </div>
+
+      <!-- container end -->
+    </section>
+    <!-- cakes Section end-->
+
+    <!-- promotional Cards -->
+    <section class="promoSection">
+      <!-- promowrapper -->
+      <div class="promo-wrapper">
+        <!-- left promo card -->
+        <div class="promo-card promo-left" data-aos="fade-left">
+          <!-- promo content -->
+          <div class="promo-content">
+            <small class="subtitle"> Delicious </small>
+            <h2 class="heading">Super Sale</h2>
+            <p class="desc">Smotth & Creamy texture low in calories</p>
+            <br />
+            <button class="btn btn-outline-primary" onclick="orderPromoCake()">
+              Order Now
+            </button>
+          </div>
+          <!-- promo content end-->
+
+          <!-- promo image -->
+          <img src="./assets/fp1.png" class="promo-img" alt="" />
+          <div class="price-badge">
+            $8
+            <span>Only</span>
+          </div>
+          <!-- promo image end-->
+        </div>
+        <!-- left promo card end-->
+
+        <!-- right promo card start -->
+
+        <div class="promo-card promo-right" data-aos="fade-right">
+          <!-- promo content -->
+          <div class="promo-content">
+            <small class="subtitle"> Free Delivery </small>
+            <h2 class="heading">Order Now</h2>
+            <p class="desc">Find your Favorite at a Cake Shop</p>
+            <br />
+            <button class="btn btn-outline-primary" onclick="orderPromoCake()">
+              Order Now
+            </button>
+          </div>
+          <!-- promo content end-->
+
+          <!-- promo image -->
+          <img src="./assets/fp2.png" class="promo-img" alt="" />
+          <div class="price-badge">
+            $8
+            <span>Only</span>
+          </div>
+          <!-- promo image end-->
+        </div>
+
+        <!-- right promo card end -->
+      </div>
+      <!-- promowrapper end -->
+    </section>
+    <!-- promotional Cards end-->
+
+    <!-- About Section -->
+
+    <section class="about-section">
+      <!-- About Container -->
+      <div class="aboutContainer">
+        <!-- about image -->
+        <div class="about-image" data-aos="fade-right">
+          <img src="./assets/about.jpg" alt="" />
+          <div class="tag">Best Online Support</div>
+          <div class="tag">Crafted With Passion</div>
+
+          <div class="tag">Free WorldWide Shipping</div>
+        </div>
+        <!-- about image end-->
+
+        <!-- about Content  -->
+
+        <div class="about-content" data-aos="fade-left">
+          <small class="subtitle"> About Bakery </small>
+          <h2 class="heading">One Of The Best Cake Shop In Your Town</h2>
+
+          <p class="desc">
+            We Specialize in Crafting Beautiful Delicious Cakes That Turn
+            Ordinary Moments Into Unforgettable Memories Dreaming of a Classic
+            Chocolate Layer Cake a Whimsical Birthday Design
+          </p>
+
+          <br />
+          <div class="stats">
+            <div class="stat">
+              <h3>10M</h3>
+              <span>Total Customers </span>
+            </div>
+            <div class="stat">
+              <h3>30+</h3>
+              <span>World Outlets </span>
+            </div>
+            <div class="stat">
+              <h3>100%</h3>
+              <span> Customer Satisfaction </span>
+            </div>
+          </div>
+
+          <!-- features Wrapper -->
+          <div class="features-wrapper">
+            <div class="features">
+              <!-- feature -->
+              <div class="feature">
+                <div class="feature-icon">
+                  <span class="bi bi-check-circle-fill"></span>
+                </div>
+                The Atmoshpere is Perfect
+              </div>
+
+              <!-- 2 -->
+              <div class="feature">
+                <div class="feature-icon">
+                  <span class="bi bi-check-circle-fill"></span>
+                </div>
+                We Offer Something Unique
+              </div>
+            </div>
+
+            <!-- feature ended ^-->
+
+            <!-- divider -->
+            <div class="divider"></div>
+            <!-- divider end-->
+
+            <!-- profile -->
+
+            <div class="profile">
+              <img src="./assets/prashanth(DP).jpg" height="200" alt="" />
+              <div>
+                <h4>V.Prashanth</h4>
+                <span>CEO & Founder</span>
+              </div>
+            </div>
+            <!-- profile end -->
+
+            <button class="btn btn-primary">More About Us</button>
+          </div>
+          <!-- features Wrapper ended-->
+        </div>
+        <!-- about Content  end-->
+      </div>
+      <!-- About Container ended-->
+    </section>
+    <!-- About Section ended -->
+
+    <!-- modal Login Warning -->
+
+    <!-- LOGIN WARNING MODAL -->
+
+    <div class="modal fade" id="loginWarning">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title text-danger">⚠ Login Required</h5>
+
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body text-center">
+            <p>Please login or signup to continue.</p>
+
+            <a href="signin.html" class="btn btn-primary"> Login </a>
+
+            <a href="register.html" class="btn btn-outline-primary"> Signup </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN WARNING MODAL  END-->
+
+    <!-- Login Reminder -->
+    <aside id="loginReminder" class="login-reminder">
+      <p>⚠ Please login or register to continue</p>
+
+      <a href="signin.html" class="btn btn-sm btn-primary">Login</a>
+
+      <a href="register.html" class="btn btn-sm btn-outline-primary"
+        >Register</a
+      >
+    </aside>
+
+    <!-- Login Reminder end -->
+
+    <!-- popup -->
+    <div id="cartPopup" class="cart-popup">
+      <img id="popupImg" src="" />
+
+      <div class="popup-text">
+        <h5 id="popupName"></h5>
+
+        <p id="popupPrice"></p>
+
+        <span class="success-msg">✔ Added to Cart</span>
+      </div>
+    </div>
+
+    <!-- popup ended-->
+
+    <!-- admin panel button -->
+    <!-- ADMIN PANEL BUTTON -->
+
+    <a href="admin-login.html" class="admin-btn"> ⚙ Admin Panel </a>
+    <!-- admin panel button end-->
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script src="../node_modules/jquery/dist/jquery.js"></script>
+
+    <!-- <script src=""></script> -->
+    <script src="./products.js"></script>
+
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script src="./custome.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!-- index.html -->

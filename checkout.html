@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <h>
+    <meta charset="UTF-8" />
+    <title>Checkout</title>
+
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+
+    <style>
+
+      body{
+        /* border: 2px solid; */
+        height: 600px;
+        width: 100%;
+        background: url(./assets/cakePattern.png);
+
+      }
+
+      .container{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .subContainer{
+        border: 1px solid ;
+        padding: 20px;
+        border-radius: 20px;
+        background:#f7f3f3;
+        border: #e6e6e6;
+      }
+       .form-control {
+        width: 250px;
+        background:#f7f3f3;
+        background-color: #f7f3f3;
+      }
+
+     
+      
+    </style>
+
+
+
+  <body class="container mt-5">
+
+    <div class="btnHome">
+      <a style="position: absolute;
+        top: 30px;
+        right: 20px;" href="index.html" class="btn btn-secondary"> ← Back to Home </a>
+    </div>
+    
+    
+    <div class="subContainer">
+      <h2 class="text-center">Checkout</h2>
+
+    <form id="checkoutForm" class="mt-4">
+      <input class="form-control mb-3" placeholder="Full Name" required />
+
+      <input class="form-control mb-3" placeholder="Address" required />
+
+      <input class="form-control mb-3" placeholder="Phone Number" required />
+
+      <button class="btn btn-success w-100">Place Order</button>
+    </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("checkoutForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+          let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+          orders.push({
+            items: cart,
+            status: "Processing",
+          });
+
+          localStorage.setItem("orders", JSON.stringify(orders));
+
+          localStorage.removeItem("cart");
+
+          alert("Order Placed Successfully!");
+
+          window.location.href = "track-orders.html";
+        });
+    </script>
+  </body>
+</html>
+
+<!-- checkout.html -->
